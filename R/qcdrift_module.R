@@ -608,7 +608,7 @@ qcd_io_corr_plot <- function(long, use = "qc", method = "spearman", tooltip = FA
 
 ## ---- figures ---------------------------------------------------------------
 
-qcd_save_one <- function(p, file, dpi = 150, width = 9, height = 6.5) {
+qcd_save_one <- function(p, file, dpi = 300, width = 9, height = 6.5) {
   ok <- tryCatch({
     ggplot2::ggsave(file, plot = p, width = width, height = height,
                     dpi = dpi, bg = "white")
@@ -634,7 +634,7 @@ qcd_save_one <- function(p, file, dpi = 150, width = 9, height = 6.5) {
 }
 
 # Saves every plot-like element; returns a named vector of files written.
-qcd_save_plots <- function(plots, dir, fmt = "png", dpi = 150) {
+qcd_save_plots <- function(plots, dir, fmt = "png", dpi = 300) {
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   keep  <- Filter(qcd_is_plot_like, plots)
   paths <- vapply(names(keep), function(nm) {
@@ -745,7 +745,7 @@ qcd_write_pdf_report <- function(res, run_info, verdict, review, out_file, extra
 # Corrected dataset + figures + report + run info, zipped.
 # Returns the names of the parts that could not be built.
 qcd_build_bundle <- function(res, run_info, verdict, review, zip_file,
-                         dpi = 150, extra_plots = list()) {
+                         dpi = 300, extra_plots = list()) {
   dir <- file.path(tempdir(), paste0("bundle_", as.integer(Sys.time())))
   dir.create(dir, recursive = TRUE)
   failed <- character()
