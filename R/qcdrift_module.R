@@ -1748,10 +1748,6 @@ qcdrift_report_ui <- function(id) {
         title = "QC Drift Correction Report", width = 12, status = "primary",
         shiny::fluidRow(
           shiny::column(5, shiny::uiOutput(ns("run_summary"))),
-          shiny::column(7, shiny::sliderInput(ns("cv_thr"), "QC CV limit (%)",
-                                              min = 5, max = 50,
-                                              value = QCD_CV_DEFAULT, step = 1,
-                                              width = "100%"))
         ),
         shiny::helpText("The limit drives the verdict, the CV curve, the 'Review' flags and the",
                         "exported list of features to review. qcdrift's own plots keep their",
