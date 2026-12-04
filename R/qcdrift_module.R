@@ -1264,7 +1264,7 @@ qcd_export_ui <- function(id) {
         shinydashboard::box(
           title = "Figures", width = 4, status = "primary", solidHeader = TRUE,
           radioButtons(ns("fig_fmt"), "Format", c("PNG" = "png", "PDF" = "pdf"), inline = TRUE),
-          sliderInput(ns("fig_dpi"), "Resolution (PNG)", 72, 400, 150, step = 10),
+          sliderInput(ns("fig_dpi"), "Resolution (PNG)", 72, 400, 300, step = 10),
           downloadButton(ns("dl_figs"), "All figures (.zip)", class = "btn-primary btn-block"),
           tags$hr(),
           selectInput(ns("single_fig"), "Single figure", choices = NULL),
